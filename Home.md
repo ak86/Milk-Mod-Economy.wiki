@@ -1,2 +1,2 @@
-Welcome to the Milk-Mod-Economy wiki!
+Welcome to the Milk-Mod-Economy wiki!  
 erm... Hello world?
