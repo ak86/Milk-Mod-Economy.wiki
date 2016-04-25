@@ -1,0 +1,76 @@
+Mod sends out "MME_MilkCycleComplete" event after script processes all actors adding milk
+
+Mod listens to events:
+RegisterForModEvent("MME_AddMilkMaid", "onMME_AddMilkMaid") - makes target, a Milkmaid, use this for PlayerREF
+RegisterForModEvent("MME_AddMilkSlave", "onMME_AddMilkSlave") - makes target, a MilkSlave
+RegisterForModEvent("MME_Milking", "onMME_Milking") - initiates milking cycle by external mod
+RegisterForModEvent("SlaveToggle",   "OnSlaveToggle") - toggles actor slave mode, adds actor to milkslave faction
+
+SexLab:
+RegisterForModEvent("OrgasmStart", "OnSexLabOrgasm") - applies Lactation effects to milk maids during orgasm if they have 1 milk and reduces their milk by 1, if animation has tag "Masturbation", adds cum/semen potion
+RegisterForModEvent("AnimationStart", "OnSexLabStart") - initiates milking cycle if "3J Straight Breastfeeding" or "3J Lesbian Breastfeeding" animation played on milkmaid
+RegisterForModEvent("StageStart", "OnSexLabStart") - initiates milking cycle if "3J Straight Breastfeeding" or "3J Lesbian Breastfeeding" animation played on milkmaid, this one is used if player have foreplay enabled in sexlab
+
+Example:
+[code=auto:0]
+;Send Add Milkmaid Event
+int MME_AddMilkMaid = ModEvent.Create("MME_AddMilkMaid")
+ModEvent.PushForm(MME_AddMilkMaid, akSpeaker/akTarget)
+ModEvent.Send(MME_AddMilkMaid)
+RegisterForModEvent("SlaveToggle",   "OnSlaveToggle") - toggles actor slave mode, add actor to milkslave faction
+
+;Send SlaveToggle Event *untested		this event adds/removes actor from milkslave faction and toggles IsSlave variable, can be used to restrict player milking, see below
+int MME_SlaveToggle = ModEvent.Create("MME_SlaveToggle")
+ModEvent.PushForm(MME_SlaveToggle, akSpeaker/akTarget)
+ModEvent.Send(MME_SlaveToggle)
+
+;Send Add MilkSlave Event *untested
+int MME_AddMilkSlave = ModEvent.Create("MME_AddMilkSlave")
+ModEvent.PushForm(MME_AddMilkSlave, akSpeaker/akTarget, Level, Milk) 
+ModEvent.Send(MME_AddMilkSlave)
+
+;Add Milkmaid Event received by MME
+Event onMME_AddMilkMaid(Form Sender)
+	actor akActor = Sender as Actor
+	if MilkQ.MILKmaid.find(akActor) != -1	;Check if target is already milkmaid
+		MilkQ.AssignSlot(akActor)			;make target milkmaid
+	else 
+		Notification( "Target already milkmaid" )
+	endif
+EndEvent
+
+;Send Milking Event
+Function Send_ModEvent_MME_Milking()
+    int handle = ModEvent.Create("MME_Milking")
+    if (handle)
+        ModEvent.PushForm(handle, akActor) ;Actor
+        ModEvent.PushInt(handle, 4) ;Milking Mode, should probably leave at 4
+        ModEvent.PushInt(handle, 0) ;MilkingType, 0 or 1
+        ModEvent.Send(handle)
+    endIf
+EndFunction
+
+;Milking Event received
+Event onMME_Milking(Form Sender, Int Mode, Int MilkingType)
+	actor akActor = Sender as Actor
+	if akActor.GetActorBase().GetSex() == 1
+		int i = MilkQ.MILKmaid.find(akActor)
+		if i != -1
+			MilkQ.Milking(akActor, i, Mode, MilkingType)
+		else 
+			Debug.Notification( "Target is not a milkmaid" )
+		endif
+	else
+		Debug.notification("Only works on females")
+	endif
+EndEvent
+
+;MilkQ.Milking(akActor, i, Mode, MilkingType)
+;*i is no longer used but left as it is
+;Mode == 0 - MilkPump Milking\Fuck-Machine
+;Mode == 1 - Other Milking(Mobile), script will change to 2 or 3 or leave as 1 (hand-milking)
+;Mode == 2 - Equipment Milking, set above^
+;Mode == 3 - Living armor Milking, set above^
+;Mode == 4 - Called by other mods, runs milking script, expressions and moans, no animations
+;MilkingType == 0 normal/none milkpump
+;MilkingType == 1 bound/disable player control
