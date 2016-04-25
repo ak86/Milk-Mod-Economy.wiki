@@ -7,9 +7,9 @@ Mod listens to events:
 * `RegisterForModEvent("SlaveToggle",   "OnSlaveToggle")` - toggles actor slave mode, adds actor to milkslave faction
 
 SexLab:
-* 'RegisterForModEvent("OrgasmStart", "OnSexLabOrgasm")` - applies Lactation effects to milk maids during orgasm if they have 1 milk and reduces their milk by 1, if animation has tag "Masturbation", adds cum/semen potion
-* 'RegisterForModEvent("AnimationStart", "OnSexLabStart")` - initiates milking cycle if "3J Straight Breastfeeding" or "3J Lesbian Breastfeeding" animation played on milkmaid
-* 'RegisterForModEvent("StageStart", "OnSexLabStart")` - initiates milking cycle if "3J Straight Breastfeeding" or "3J Lesbian Breastfeeding" animation played on milkmaid, this one is used if player have foreplay enabled in sexlab
+* `RegisterForModEvent("OrgasmStart", "OnSexLabOrgasm")` - applies Lactation effects to milk maids during orgasm if they have 1 milk and reduces their milk by 1, if animation has tag "Masturbation", adds cum/semen potion
+* `RegisterForModEvent("AnimationStart", "OnSexLabStart")` - initiates milking cycle if "3J Straight Breastfeeding" or "3J Lesbian Breastfeeding" animation played on milkmaid
+* `RegisterForModEvent("StageStart", "OnSexLabStart")` - initiates milking cycle if "3J Straight Breastfeeding" or "3J Lesbian Breastfeeding" animation played on milkmaid, this one is used if player have foreplay enabled in sexlab
 
 Example:
 [code=auto:0]
