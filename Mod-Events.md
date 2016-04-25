@@ -2,27 +2,30 @@ Mod sends out "MME_MilkCycleComplete" event after script processes all actors ad
 
 Mod listens to events: 
 * `RegisterForModEvent("MME_AddMilkMaid", "onMME_AddMilkMaid")` - makes target, a Milkmaid, use this for PlayerREF
+`int MME_AddMilkMaid = ModEvent.Create("MME_AddMilkMaid")`
+`ModEvent.PushForm(MME_AddMilkMaid, akSpeaker/akTarget/playerRef)`
+`ModEvent.Send(MME_AddMilkMaid)`
 * `RegisterForModEvent("MME_AddMilkSlave", "onMME_AddMilkSlave")` - makes target, a MilkSlave
 * `RegisterForModEvent("MME_Milking", "onMME_Milking")` - initiates milking cycle by external mod
-* `RegisterForModEvent("SlaveToggle",   "OnSlaveToggle")` - toggles actor slave mode, adds actor to milkslave faction
+* `RegisterForModEvent("SlaveToggle", "OnSlaveToggle")` - toggles actor slave mode, adds actor to milkslave faction, this is inteded mostly for player enslavement 
 
 SexLab:
-* `RegisterForModEvent("OrgasmStart", "OnSexLabOrgasm")` - applies Lactation effects to milk maids during orgasm if they have 1 milk and reduces their milk by 1, if animation has tag "Masturbation", adds cum/semen potion
-* `RegisterForModEvent("AnimationStart", "OnSexLabStart")` - initiates milking cycle if "3J Straight Breastfeeding" or "3J Lesbian Breastfeeding" animation played on milkmaid
-* `RegisterForModEvent("StageStart", "OnSexLabStart")` - initiates milking cycle if "3J Straight Breastfeeding" or "3J Lesbian Breastfeeding" animation played on milkmaid, this one is used if player have foreplay enabled in sexlab
+* `RegisterForModEvent("OrgasmStart", "OnSexLabOrgasm")` - applies Lactation effects to milk maids/slaves during orgasm if they have 1 milk and reduces their milk by 1, if animation has tag "Masturbation", adds cum/semen potion
+* `RegisterForModEvent("AnimationStart", "OnSexLabStart")` - initiates milking cycle if "3J Straight Breastfeeding" or "3J Lesbian Breastfeeding" animation played on milkmaid, animations come with Sexlab 1.6 or NSAP for earlier versions of SL
+* `RegisterForModEvent("StageStart", "OnSexLabStart")` - initiates milking cycle if "3J Straight Breastfeeding" or "3J Lesbian Breastfeeding" animation played on milkmaid/slave, this one is used if player have foreplay enabled in sexlab
 
 Example:
-[code=auto:0]
 ;Send Add Milkmaid Event
-int MME_AddMilkMaid = ModEvent.Create("MME_AddMilkMaid")
-ModEvent.PushForm(MME_AddMilkMaid, akSpeaker/akTarget)
-ModEvent.Send(MME_AddMilkMaid)
-RegisterForModEvent("SlaveToggle",   "OnSlaveToggle") - toggles actor slave mode, add actor to milkslave faction
+`int MME_AddMilkMaid = ModEvent.Create("MME_AddMilkMaid")`
+`ModEvent.PushForm(MME_AddMilkMaid, akSpeaker/akTarget/playerRef)`
+`ModEvent.Send(MME_AddMilkMaid)`
+
 
 ;Send SlaveToggle Event *untested		this event adds/removes actor from milkslave faction and toggles IsSlave variable, can be used to restrict player milking, see below
-int MME_SlaveToggle = ModEvent.Create("MME_SlaveToggle")
-ModEvent.PushForm(MME_SlaveToggle, akSpeaker/akTarget)
-ModEvent.Send(MME_SlaveToggle)
+
+`int MME_SlaveToggle = ModEvent.Create("MME_SlaveToggle")`
+`ModEvent.PushForm(MME_SlaveToggle, akSpeaker/akTarget/playerRef)`
+`ModEvent.Send(MME_SlaveToggle)`
 
 ;Send Add MilkSlave Event *untested
 int MME_AddMilkSlave = ModEvent.Create("MME_AddMilkSlave")
