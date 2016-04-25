@@ -1,10 +1,10 @@
 Mod sends out "MME_MilkCycleComplete" event after script processes all actors adding milk
 
 Mod listens to events:
-RegisterForModEvent("MME_AddMilkMaid", "onMME_AddMilkMaid") - makes target, a Milkmaid, use this for PlayerREF
-RegisterForModEvent("MME_AddMilkSlave", "onMME_AddMilkSlave") - makes target, a MilkSlave
-RegisterForModEvent("MME_Milking", "onMME_Milking") - initiates milking cycle by external mod
-RegisterForModEvent("SlaveToggle",   "OnSlaveToggle") - toggles actor slave mode, adds actor to milkslave faction
+`RegisterForModEvent("MME_AddMilkMaid", "onMME_AddMilkMaid") - makes target, a Milkmaid, use this for PlayerREF`
+`RegisterForModEvent("MME_AddMilkSlave", "onMME_AddMilkSlave") - makes target, a MilkSlave`
+`RegisterForModEvent("MME_Milking", "onMME_Milking") - initiates milking cycle by external mod`
+`RegisterForModEvent("SlaveToggle",   "OnSlaveToggle") - toggles actor slave mode, adds actor to milkslave faction`
 
 SexLab:
 RegisterForModEvent("OrgasmStart", "OnSexLabOrgasm") - applies Lactation effects to milk maids during orgasm if they have 1 milk and reduces their milk by 1, if animation has tag "Masturbation", adds cum/semen potion
