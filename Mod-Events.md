@@ -1,7 +1,7 @@
 Mod sends out "MME_MilkCycleComplete" event after script processes all actors adding milk
   
 Mod listens to events: 
-* `RegisterForModEvent("MME_AddMilkMaid", "onMME_AddMilkMaid")` - makes target, a Milkmaid, use this for PlayerREF  
+* `RegisterForModEvent("MME_AddMilkMaid", "onMME_AddMilkMaid")` - makes target, a Milkmaid, use this to make Player Milkmaid  
 * `RegisterForModEvent("MME_AddMilkSlave", "onMME_AddMilkSlave")` - makes target, a MilkSlave  
 * `RegisterForModEvent("MME_Milking", "onMME_Milking")` - initiates milking cycle by external mod  
 * `RegisterForModEvent("SlaveToggle", "OnSlaveToggle")` - toggles actor slave mode, adds actor to milkslave faction, this is inteded mostly for player enslavement  
