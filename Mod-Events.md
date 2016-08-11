@@ -10,6 +10,9 @@ SexLab:
 * `RegisterForModEvent("OrgasmStart", "OnSexLabOrgasm")` - applies Lactation effects to milk maids/slaves during orgasm if they have 1 milk and reduces their milk by 1, if animation has tag "Masturbation", adds cum/semen potion  
 * `RegisterForModEvent("AnimationStart", "OnSexLabStart")` - initiates milking cycle if "3J Straight Breastfeeding" or "3J Lesbian Breastfeeding" animation played on milkmaid, animations come with Sexlab 1.6 or NSAP for earlier versions of SL  
 * `RegisterForModEvent("StageStart", "OnSexLabStart")` - initiates milking cycle if "3J Straight Breastfeeding" or "3J Lesbian Breastfeeding" animation played on milkmaid/slave, this one is used if player have foreplay enabled in sexlab  
+* `RegisterForModEvent("AnimationEnd", "OnSexLabEnd")` - finishes milking, if it was triggered by SL animation
+* `RegisterForModEvent("DeviceVibrateEffectStart", "OnVibrateStart")` - vibration event by DD
+
   
 Examples:  
 ;Send Add Milkmaid Event  
